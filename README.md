@@ -7,6 +7,14 @@ The built-in ZHA handler was written for the older cube. On the T1 Pro it leaves
 the cube in scene mode, drops throw / hold / inactivity, and does not expose the
 operation-mode switch. This quirk replaces that handler for this model.
 
+## 🧀 If you want to support me
+
+Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
+
+PayPal one-off donation link: https://www.paypal.me/SirGoodenough
+
+#WhatAreWeFixingToday  #SirGoodEnough
+
 ## Credits
 
 [Grok](https://x.ai) (xAI) tied the sources below together into this quirk.
@@ -130,3 +138,9 @@ python3 -m unittest tests/test_aqara_cube_t1_pro.py
 
 The quirk body registers itself only when `zhaquirks` imports, which it does
 inside Home Assistant.
+
+## License
+
+[Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/),
+the same license as [HA_Blueprints](https://github.com/SirGoodenough/HA_Blueprints).
+The full text is in [LICENSE](LICENSE). Copyright (c) 2022 James Chaloupka.
