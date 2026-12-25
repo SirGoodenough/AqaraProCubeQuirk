@@ -129,5 +129,4 @@ python3 -m unittest tests/test_aqara_cube_t1_pro.py
 ```
 
 The quirk body registers itself only when `zhaquirks` imports, which it does
-inside Home Assistant. This workspace did not pair a cube, so the radio writes
-are untested here.
+inside Home Assistant.
