@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import unittest
 
-from aqara_cube_t1_pro import (
+from zhaquirks.xiaomi.aqara.cube_t1_pro import (
     ACTION_ANGLE,
     ACTION_FROM_SIDE,
     FLIP180,

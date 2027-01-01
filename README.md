@@ -39,8 +39,15 @@ The behavior comes from people who already decoded this cube:
 
 ## Install
 
+The quirk that would be submitted upstream is
+`zhaquirks/xiaomi/aqara/cube_t1_pro.py`. ZHA's custom quirks directory loads
+each file as its own module and does not put that directory on the import
+path, so copy the root file instead:
+
 1. Copy `aqara_cube_t1_pro.py` to your custom quirks directory, for example
-   `/config/custom_zha_quirks/aqara_cube_t1_pro.py`.
+   `/config/custom_zha_quirks/aqara_cube_t1_pro.py`. Copy the `zhaquirks`
+   folder next to it as well. The root file loads
+   `zhaquirks/xiaomi/aqara/cube_t1_pro.py` from there.
 2. Point ZHA at that directory:
 
 ```yaml
@@ -133,14 +140,53 @@ cube sends them.
 The action math is covered without Home Assistant:
 
 ```bash
-python3 -m unittest tests/test_aqara_cube_t1_pro.py
+python3 -m unittest tests/test_cube_t1_pro.py
 ```
 
-The quirk body registers itself only when `zhaquirks` imports, which it does
-inside Home Assistant.
+The cluster and the queued mode write register only when `zhaquirks` imports,
+which it does inside Home Assistant.
+
+## Submitting to zigpy/zha-device-handlers
+
+That project takes device handlers. [zigpy/zigpy](https://github.com/zigpy/zigpy)
+does not. Its license is Apache-2.0, its default branch is `dev`, and a new
+quirk is a v2 `QuirkBuilder` under `zhaquirks/`, formatted with ruff and
+covered by pytest.
+
+What is already in the shape of that pull request:
+
+* `zhaquirks/xiaomi/aqara/cube_t1_pro.py` is the file to add. It matches
+  manufacturer `LUMI` and model `lumi.remote.cagl02`, so it replaces the
+  built-in v1 `CubeCAGL02`. Leave `cube_aqgl01.py` in place for the older cube.
+* Manufacturer attributes use `manufacturer_code=0x115F`.
+* `tests/test_cube_t1_pro.py` covers the action map. It runs without ZHA.
+* [LICENSE.md](LICENSE.md) is Apache-2.0, copyright 2026 James Chaloupka.
+  Submitting the quirk is an Apache-2.0 contribution under that project's
+  section 5.
+
+Still required before opening the pull request, and not done from this
+workspace:
+
+1. Open an issue on
+   [zha-device-handlers](https://github.com/zigpy/zha-device-handlers/issues)
+   first. Pull requests
+   [#5169](https://github.com/zigpy/zha-device-handlers/pull/5169),
+   [#4825](https://github.com/zigpy/zha-device-handlers/pull/4825), and
+   [#4814](https://github.com/zigpy/zha-device-handlers/pull/4814) already
+   touch this cube, so coordinate with those.
+2. Fork `dev`, copy this one quirk file in, and add pytest coverage of the
+   clusters using their `zigpy_device_from_v2_quirk` fixture. Run `ruff` and
+   `pre-commit` with their `pyproject.toml`. This machine has Python 3.11, and
+   zha-quirks requires Python 3.12, so that check has not been run here.
+3. Attach ZHA device diagnostics from a paired cube. No cube was paired here,
+   so the radio writes are untested.
+4. Leave this repository's sponsor section and the root drop-in file out of
+   the pull request. They are for this repo, not for upstream.
 
 ## License
 
-[Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/),
-the same license as [HA_Blueprints](https://github.com/SirGoodenough/HA_Blueprints).
-The full text is in [LICENSE](LICENSE). Copyright (c) 2022 James Chaloupka.
+The quirk is [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0),
+the license of
+[zha-device-handlers](https://github.com/zigpy/zha-device-handlers). The full
+text is in [LICENSE.md](LICENSE.md). Copyright 2026 James Chaloupka. A
+contribution submitted to that project is licensed to it under these terms.
