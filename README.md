@@ -7,6 +7,8 @@ The built-in ZHA handler was written for the older cube. On the T1 Pro it leaves
 the cube in scene mode, drops throw / hold / inactivity, and does not expose the
 operation-mode switch. This quirk replaces that handler for this model.
 
+When and If this quirk is accepted into the Zigpy library, this repo should be considered an archive and not the current code. Future fixes at that time will be the responsibility of the Zigpy community.
+
 ## 🧀 If you want to support me
 
 Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
