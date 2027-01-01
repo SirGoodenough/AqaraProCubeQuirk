@@ -9,14 +9,6 @@ operation-mode switch. This quirk replaces that handler for this model.
 
 When and If this quirk is accepted into the Zigpy library, this repo should be considered an archive and not the current code. Future fixes at that time will be the responsibility of the Zigpy community.
 
-## 🧀 If you want to support me
-
-Buy me a Coffee: https://www.buymeacoffee.com/SirGoodenough
-
-PayPal one-off donation link: https://www.paypal.me/SirGoodenough
-
-#WhatAreWeFixingToday  #SirGoodEnough
-
 ## Credits
 
 [Grok](https://x.ai) (xAI) tied the sources below together into this quirk.
