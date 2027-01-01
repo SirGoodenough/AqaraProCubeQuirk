@@ -1,7 +1,7 @@
 # Aqara Cube T1 Pro quirk for ZHA
 
 Custom Zigbee quirk for the Aqara Cube T1 Pro (`lumi.remote.cagl02`, model CTP-R01,
-also sold as MFCZQ12LM). It makes ZHA report the same actions as Zigbee2MQTT.
+also sold as MFCZQ12LM). It is based on the base file used for Zigbee2MQTT device handler and is intended to provide feature parity to that Zigbee2MQTT handler.
 
 The built-in ZHA handler was written for the older cube. On the T1 Pro it leaves
 the cube in scene mode, drops throw / hold / inactivity, and does not expose the
@@ -139,35 +139,44 @@ cube sends them.
 
 ## Develop
 
-The action math is covered without Home Assistant:
+The tests use the fixtures from `zha-device-handlers`, so run them from a
+checkout of that repository after copying the two files in:
 
 ```bash
-python3 -m unittest tests/test_cube_t1_pro.py
+cp zhaquirks/xiaomi/aqara/cube_t1_pro.py /path/to/zha-device-handlers/zhaquirks/xiaomi/aqara/
+cp tests/test_cube_t1_pro.py /path/to/zha-device-handlers/tests/
+cd /path/to/zha-device-handlers
+uv run pytest tests/test_cube_t1_pro.py
+uv run ruff check zhaquirks/xiaomi/aqara/cube_t1_pro.py tests/test_cube_t1_pro.py
 ```
 
-The cluster and the queued mode write register only when `zhaquirks` imports,
-which it does inside Home Assistant.
+That needs Python 3.12. Checked here against `dev` with zha 2.5.2 and zigpy
+2.5.2: ruff is clean, and 15 tests pass, covering the action map, the
+heartbeat, the queued mode write, and quirk registration. `tests/test_xiaomi.py`
+and `tests/test_quirks.py` still pass with the file added. The older cube
+handler is unchanged.
 
 ## Submitting to zigpy/zha-device-handlers
 
 That project takes device handlers. [zigpy/zigpy](https://github.com/zigpy/zigpy)
 does not. Its license is Apache-2.0, its default branch is `dev`, and a new
-quirk is a v2 `QuirkBuilder` under `zhaquirks/`, formatted with ruff and
-covered by pytest.
+quirk is a v2 `QuirkBuilder` under `zhaquirks/`.
 
-What is already in the shape of that pull request:
+Copy these two files into a fork of `dev` and open the pull request from there:
 
-* `zhaquirks/xiaomi/aqara/cube_t1_pro.py` is the file to add. It matches
-  manufacturer `LUMI` and model `lumi.remote.cagl02`, so it replaces the
-  built-in v1 `CubeCAGL02`. Leave `cube_aqgl01.py` in place for the older cube.
-* Manufacturer attributes use `manufacturer_code=0x115F`.
-* `tests/test_cube_t1_pro.py` covers the action map. It runs without ZHA.
-* [LICENSE.md](LICENSE.md) is Apache-2.0, copyright 2026 James Chaloupka.
-  Submitting the quirk is an Apache-2.0 contribution under that project's
-  section 5.
+* `zhaquirks/xiaomi/aqara/cube_t1_pro.py`
+* `tests/test_cube_t1_pro.py`
 
-Still required before opening the pull request, and not done from this
-workspace:
+The quirk matches manufacturer `LUMI` and model `lumi.remote.cagl02`, so it
+replaces the built-in v1 `CubeCAGL02`. Leave `cube_aqgl01.py` in place for the
+older cube. Manufacturer attributes use `manufacturer_code=0x115F`.
+[LICENSE.md](LICENSE.md) is Apache-2.0, copyright 2026 James Chaloupka, so the
+submission is an Apache-2.0 contribution under that project's section 5.
+
+Leave this repository's sponsor section, README, and `aqara_cube_t1_pro.py`
+out of the pull request. Those are for installing the quirk from here.
+
+Still to do when you open it, because they cannot be done from the code alone:
 
 1. Open an issue on
    [zha-device-handlers](https://github.com/zigpy/zha-device-handlers/issues)
@@ -175,15 +184,10 @@ workspace:
    [#5169](https://github.com/zigpy/zha-device-handlers/pull/5169),
    [#4825](https://github.com/zigpy/zha-device-handlers/pull/4825), and
    [#4814](https://github.com/zigpy/zha-device-handlers/pull/4814) already
-   touch this cube, so coordinate with those.
-2. Fork `dev`, copy this one quirk file in, and add pytest coverage of the
-   clusters using their `zigpy_device_from_v2_quirk` fixture. Run `ruff` and
-   `pre-commit` with their `pyproject.toml`. This machine has Python 3.11, and
-   zha-quirks requires Python 3.12, so that check has not been run here.
-3. Attach ZHA device diagnostics from a paired cube. No cube was paired here,
-   so the radio writes are untested.
-4. Leave this repository's sponsor section and the root drop-in file out of
-   the pull request. They are for this repo, not for upstream.
+   touch this cube, so say how this request relates to them.
+2. Attach ZHA device diagnostics from a paired cube. No cube was paired in
+   this workspace, so the radio writes have not been tested on hardware. The
+   tests drive the same cluster methods the radio reports call.
 
 ## License
 
